@@ -18,10 +18,10 @@ JS = r"""async () => {
   const calls = async () => { await wait(300); const I = renderer.info, r0 = I.reset; I.reset = () => {}; r0.call(I); let f = 0; const tick = () => { f++; if (f < 6) requestAnimationFrame(tick); }; requestAnimationFrame(tick); while (f < 6) await sleep(20); const c = Math.round(I.render.calls / 5), t = Math.round(I.render.triangles / 5); I.reset = r0; return [c, t]; };
   const label = () => { const n = LIFT.deck; const r = deckOf(n).rooms().find((q) => q.test ? q.test(player.x, player.z) : player.x > q.x0 && player.x < q.x1 && player.z > q.z0 && player.z < q.z1); return r ? r.label : ''; };
   const shots = []; $('intro').hidden = true; window.footstep = () => {};
-  DEFIANCE_DECKS.go(6); await wait(9000);
+  SANTA_FE_DECKS.go(6); await wait(9000);
   ok('the aft spaces are built with engineering', VD_ENGB.built && VD_ENGB.g.children.length > 5, VD_ENGB.ms + ' ms, ' + (VD_ENGB.g ? VD_ENGB.g.children.length : 0) + ' meshes');
   // Deck 6: engineering's aft end (m 163.5) → the fusion plant → the impulse room
-  DEFIANCE_DECKS.go(6, { x: 0, z: 163.3 - 64, yaw: Math.PI }); await wait(800);
+  SANTA_FE_DECKS.go(6, { x: 0, z: 163.3 - 64, yaw: Math.PI }); await wait(800);
   let p = await walkTo(0, 168.5 - 64); ok('Deck 6: through main engineering’s aft wall into the fusion plant', p[1] > 167.5, p.join(','));
   ok('Deck 6: the readout says Fusion plant', label() === 'Fusion plant', label());
   player.yaw = Math.PI; let [c, t] = await calls(); ok(`Deck 6: the fusion plant, ${c} draws, ${t} triangles`, c < 300 && t < 300000); shots.push(['fusion', 6, player.x, player.z, player.yaw, -0.05]);
@@ -29,8 +29,8 @@ JS = r"""async () => {
   p = await walkTo(0, 189.5 - 64); ok('Deck 6: on into the impulse room', p[1] > 188.8, p.join(',')); ok('Deck 6: the readout says the impulse room', /Impulse/.test(label()), label());
   player.yaw = Math.PI; player.pitch = 0.3; [c, t] = await calls(); ok(`Deck 6: the impulse room, ${c} draws, ${t} triangles`, c < 300 && t < 300000); shots.push(['impulse6', 6, player.x, player.z, player.yaw, 0.3]); player.pitch = 0;
   // Deck 5: the upper gallery's aft end → the aft passage → the impulse gallery
-  DEFIANCE_DECKS.go(5); await wait(4000);
-  DEFIANCE_DECKS.go(5, { x: 0, z: 153.5 - 64, yaw: Math.PI }); await wait(800);
+  SANTA_FE_DECKS.go(5); await wait(4000);
+  SANTA_FE_DECKS.go(5, { x: 0, z: 153.5 - 64, yaw: Math.PI }); await wait(800);
   p = await walkTo(0, 158.5 - 64); ok('Deck 5: through the upper gallery’s aft wall into the aft passage', p[1] > 157.5, p.join(','));
   ok('Deck 5: the readout says Aft engineering passage', label() === 'Aft engineering passage', label());
   p = await walkTo(0, 187.4 - 64, 14000); ok('Deck 5: down the passage into the impulse gallery', p[1] > 186.8, p.join(','));
@@ -45,11 +45,11 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' else None)
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_HUDX', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_HUDX', timeout=240000)
     res = await pg.evaluate(JS)
     shots = os.environ.get('SHOTS', '/tmp/engaft-shots'); os.makedirs(shots, exist_ok=True)
     for id, n, x, z, yaw, pitch in (await pg.evaluate('window.EA_SHOTS')):
-      await pg.evaluate("""([n, x, z, yaw, pitch]) => { DEFIANCE_DECKS.go(n, { x, z, yaw }); player.pitch = pitch; }""", [n, x, z, yaw, pitch])
+      await pg.evaluate("""([n, x, z, yaw, pitch]) => { SANTA_FE_DECKS.go(n, { x, z, yaw }); player.pitch = pitch; }""", [n, x, z, yaw, pitch])
       await pg.wait_for_timeout(3000); await pg.screenshot(path=os.path.join(shots, id + '.png')); print('shot', id)
     await b.close(); bad = 0
     for n, okk, info in res: print(('PASS ' if okk else 'FAIL ') + n + (f'  [{info}]' if info else '')); bad += 0 if okk else 1

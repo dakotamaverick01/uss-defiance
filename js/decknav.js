@@ -34,7 +34,7 @@
     const g = el.querySelector('.g.d');
     for (let n = 1; n <= 10; n++) { if (!SPOT[n]) continue; const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${n}</b> ${NAMES[n]}`;
       b.disabled = !built(n); if (n === LIFT.deck && !LIFT.inside) b.className = 'here'; b.addEventListener('click', () => go(n)); g.appendChild(b); }
-    el.querySelector('.perf').addEventListener('click', () => { open(false); if (window.DEFIANCE_PERF) window.DEFIANCE_PERF.toggle(true); });
+    el.querySelector('.perf').addEventListener('click', () => { open(false); if (window.SANTA_FE_PERF) window.SANTA_FE_PERF.toggle(true); });
   }
   function open(on) { el.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { draw(); if (typeof unlockLook === 'function') unlockLook(); } }
   btn.addEventListener('click', (e) => { e.stopPropagation(); open(el.hidden); });
@@ -84,5 +84,5 @@
     [2, 3, 4, 7, 8].filter((n) => SPOT[n]).forEach((n) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${n}</b> ${NAMES[n]}`;
       b.addEventListener('click', () => { if (!built(n)) return; if (typeof hideIntro === 'function') hideIntro(); go(n); }); g.appendChild(b); });
     $('board-btn').insertAdjacentElement('afterend', row); }
-  window.DEFIANCE_DECKS = { go, open, SPOT, goPlace, doorSpot, PLACES };
+  window.SANTA_FE_DECKS = { go, open, SPOT, goPlace, doorSpot, PLACES };
 })();

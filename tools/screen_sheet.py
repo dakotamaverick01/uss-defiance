@@ -26,7 +26,7 @@ async def run():
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.add_init_script('window.PLANET_RES=256;')
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=180000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=180000)
     shots = await pg.evaluate(GRAB, SETUP)
     await b.close()
   ims = [(t, Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB')) for t, u in shots]

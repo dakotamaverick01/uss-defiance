@@ -21,14 +21,14 @@ async def run():
     early = await pg.evaluate("document.getElementById('board-btn').disabled")
     await pg.wait_for_function("!document.getElementById('board-btn').disabled", timeout=240000)
     await pg.wait_for_timeout(800); await pg.screenshot(path=os.path.join(shots, 'welcome.png'))
-    ok('the Step aboard button waits for the load, then wakes', early is True and await pg.evaluate("window.DEFIANCE_BAKED && !!window.DEFIANCE_HUDX"))
+    ok('the Step aboard button waits for the load, then wakes', early is True and await pg.evaluate("window.SANTA_FE_BAKED && !!window.SANTA_FE_HUDX"))
     await pg.evaluate("document.getElementById('board-btn').click()"); await pg.wait_for_timeout(500)
     await pg.evaluate("document.getElementById('deck-btn').click()"); await pg.wait_for_timeout(400); await pg.screenshot(path=os.path.join(shots, 'go-menu.png'))
-    places = await pg.evaluate("window.DEFIANCE_DECKS.PLACES")
+    places = await pg.evaluate("window.SANTA_FE_DECKS.PLACES")
     ok('the Go menu lists the places', len(places) >= 12 and await pg.evaluate("document.querySelectorAll('#decknav .g.p button').length") == len(places))
     await pg.keyboard.press('Escape')
     for n, rid, name in places:
-      await pg.evaluate("([n, id, name]) => window.DEFIANCE_DECKS.goPlace(n, id, name)", [n, rid, name])
+      await pg.evaluate("([n, id, name]) => window.SANTA_FE_DECKS.goPlace(n, id, name)", [n, rid, name])
       await pg.wait_for_timeout(6000 if n >= 3 else 3500)
       r = await pg.evaluate("""([n, id]) => { const N = n >= 3 ? navGraph(n) : null; let d = null;
         if (N && id) { const i = N.G.nodes.findIndex((nd) => nd.k === 'door' && (nd.room === id || (N.F.spaces.find((q) => (q.id || q.n) === nd.room) || {}).n === id)); if (i >= 0) { const w = N.W(N.G.nodes[i].p); d = Math.hypot(player.x - w[0], player.z - w[1]); } }

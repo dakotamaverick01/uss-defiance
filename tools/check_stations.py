@@ -28,7 +28,7 @@ PRESS_ALL = r"""async () => {
     log.push(id + ':' + n); closePanel();
   }
   setAlert('green'); setLight('standard'); setSpeed('stop');
-  return { stations: log, baked: window.DEFIANCE_BAKED, fps: renderer.info.render.calls };
+  return { stations: log, baked: window.SANTA_FE_BAKED, fps: renderer.info.render.calls };
 }"""
 async def run():
   async with async_playwright() as p:
@@ -38,9 +38,9 @@ async def run():
       pg = await ctx.new_page(); errs = []; warns = []
       pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
       pg.on('console', lambda m: (warns.append(m.text[:200]) if m.type in ('warning', 'error') else None))
-      await pg.add_init_script('window.PLANET_RES=1024; window.DEFIANCE_BUILD_ALL = 1;')
+      await pg.add_init_script('window.PLANET_RES=1024; window.SANTA_FE_BUILD_ALL = 1;')
       await pg.route('**/*', route); await pg.goto('https://example.test/')
-      await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=180000)
+      await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=180000)
       res = await pg.evaluate(PRESS_ALL)
       if mob: await pg.screenshot(path=os.environ.get('PHONE_SHOT', '/tmp/claude-0/phone.png'))
       print(name, res); print('  errors:', errs); print('  warnings:', sorted(set(warns))[:10])

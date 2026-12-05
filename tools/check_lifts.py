@@ -69,7 +69,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 320, 'height': 180})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: print('  ..', m.text, flush=True) if m.text.startswith('lift') else None)
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     res = await pg.evaluate(JS)
     await b.close()
     bad = 0

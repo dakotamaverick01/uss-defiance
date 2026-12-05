@@ -58,4 +58,4 @@
 
 ### Task 5: Stage close-out
 
-- [ ] Hero shots before/after sheet, screen before/after sheet, README + style sheet updated, Grok bundle `uss-defiance-for-grok.md` regenerated, branch pushed, live artifact republished at the same link.
+- [ ] Hero shots before/after sheet, screen before/after sheet, README + style sheet updated, Grok bundle `uss-santa-fe-for-grok.md` regenerated, branch pushed, live artifact republished at the same link.

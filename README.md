@@ -2,7 +2,7 @@
 
 **Walk the ship. Ten decks of a 3D starship in your browser, nothing to install.**
 
-**▶ Play it:** https://dakotamaverick01.github.io/uss-defiance/
+**▶ Play it:** https://dakotamaverick01.github.io/uss-santa-fe/
 
 Works on a phone or a desktop. Built with [three.js](https://threejs.org/) and plain JavaScript, with no build step.
 

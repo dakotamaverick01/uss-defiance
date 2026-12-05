@@ -98,7 +98,7 @@ the branch `fable-visual` if you can. Never push to `main`. The other session ap
   Fable chat picks up the work.
 
 ## If you can't push (no GitHub write access)
-The repo is public, so `git clone https://github.com/dakotamaverick01/uss-defiance` works without signing in. If
+The repo is public, so `git clone https://github.com/dakotamaverick01/uss-santa-fe` works without signing in. If
 your session can't reach GitHub at all, Designer can attach a zip of `main` instead: unzip it, then `git init`,
 `git add -A` and `git commit -m base` before you change anything, so your work can still be exported as commits.
 Work in commits as usual (on a local `fable-visual` branch). At the end of each part, export everything since the base:

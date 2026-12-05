@@ -225,7 +225,7 @@ html.alert-red { --ice: #5D7F92; }
 <script type="module">
 // Loads three.js, then the ship's code files in order. The code files are plain scripts that share one scope.
 const FILES = ['core', 'decks', 'shipgeo', 'roster', 'crewsim', 'exterior', 'sim', 'surfaces', 'materials', 'bridge', 'space', 'rooms', 'kit', 'deck2', 'deck3', 'fit3', 'eng', 'cic', 'tport', 'bay', 'deckshell', 'corrkit', 'roomkit', 'fitout', 'voids', 'mess', 'lounge', 'bowmess', 'galley', 'arbor', 'engdisp', 'engfit', 'crew', 'lighting', 'bake', 'batch', 'collision', 'screens', 'sound', 'feel', 'shut', 'react', 'ui', 'lift', 'nav', 'controls', 'orbit', 'crewlive', 'render', 'perf', 'decknav', 'hudx'];
-const fail = () => { window.DEFIANCE_FAILED = true; document.getElementById('nogl').hidden = false; document.getElementById('intro').hidden = true; };
+const fail = () => { window.SANTA_FE_FAILED = true; document.getElementById('nogl').hidden = false; document.getElementById('intro').hidden = true; };
 try {
   const [T, { EffectComposer }, { RenderPass }, { ShaderPass }, { UnrealBloomPass }, { GammaCorrectionShader }] = await Promise.all([
     import('three'),
@@ -248,12 +248,12 @@ const LD = (f, t) => { const e = document.getElementById('load-fill'); if (e) e.
 LD(0.05, 'Loading the ship’s systems…');
 for (let i = 0; i < FILES.length; i++) { const f = FILES[i];
   await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'js/' + f + '.js'; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }).catch(() => fail());
-  if (window.DEFIANCE_FAILED) break;
+  if (window.SANTA_FE_FAILED) break;
   LD(0.05 + 0.75 * (i + 1) / FILES.length, `Loading the ship’s systems · ${i + 1} of ${FILES.length}`);
 }
-if (!window.DEFIANCE_FAILED) { LD(0.85, 'Lighting the bridge…'); const t0 = performance.now();
+if (!window.SANTA_FE_FAILED) { LD(0.85, 'Lighting the bridge…'); const t0 = performance.now();
   // ready when the light is on and the last helpers are up (or after 25 s whatever happens, so the button never stays dead)
-  while (!(window.DEFIANCE_BAKED && window.DEFIANCE_HUDX) && performance.now() - t0 < 25000) { await new Promise((r) => setTimeout(r, 150)); LD(Math.min(0.98, 0.85 + (performance.now() - t0) / 40000)); }
+  while (!(window.SANTA_FE_BAKED && window.SANTA_FE_HUDX) && performance.now() - t0 < 25000) { await new Promise((r) => setTimeout(r, 150)); LD(Math.min(0.98, 0.85 + (performance.now() - t0) / 40000)); }
   LD(1, 'Ready'); const b = document.getElementById('board-btn'); b.disabled = false; setTimeout(() => { document.getElementById('load').hidden = true; }, 400); }
 </script>
 

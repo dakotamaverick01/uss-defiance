@@ -14,7 +14,7 @@ W, H = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (960, 540)
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
 JS = r"""async ([n, x, z, yaw, pitch]) => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  if (LIFT.deck !== n) { window.DEFIANCE_DECKS.go(n); await sleep(400); for (let i = 0; i < 400 && LIFT.deck !== n; i++) await sleep(100); await sleep(1500); }
+  if (LIFT.deck !== n) { window.SANTA_FE_DECKS.go(n); await sleep(400); for (let i = 0; i < 400 && LIFT.deck !== n; i++) await sleep(100); await sleep(1500); }
   player.x = x; player.z = z; player.y = floorH(x, z) + EYE; player.yaw = yaw; player.pitch = pitch || 0.02; walk.vx = walk.vz = 0; await sleep(900);
   return { loc: liftLocation(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles };
 }"""
@@ -25,7 +25,7 @@ async def run():
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     if os.environ.get('INIT'): await pg.add_init_script(os.environ['INIT'])
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_DECKS', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_DECKS', timeout=240000)
     await pg.evaluate("() => { $('intro').hidden = true; window.footstep = () => {}; }")
     if os.environ.get('DUMP'): print(json.dumps(await pg.evaluate(os.environ['DUMP']))[:6000])
     for name, n, x, z, yaw, *rest in SPOTS:

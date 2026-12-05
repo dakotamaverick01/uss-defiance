@@ -7,7 +7,7 @@ whole section. Neon's standing rules are in `docs/neon-handoff.md` (in the repo)
 
 ## Task 1: the CIC as the battle bridge (Deck 7)
 
-You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-defiance`, branch
+You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-santa-fe`, branch
 `main`). First read `docs/neon-handoff.md` (the rules) and the CIC entries in `docs/build-log.md`. Start from the latest
 `main` and tell me the commit you started from.
 
@@ -44,7 +44,7 @@ draw calls from inside the room, two screenshots (normal and red alert), and any
 
 ## Task 2: the fighter hangar (Decks 5-6)
 
-You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-defiance`, branch
+You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-santa-fe`, branch
 `main`). First read `docs/neon-handoff.md` (the rules) and the Dec 2 "tall rooms as real open voids" entry in
 `docs/build-log.md`. Start from the latest `main` and tell me the commit you started from.
 
@@ -82,7 +82,7 @@ from both decks, and any design changes listed separately.
 
 ## Task 3: the shuttles in the shuttlebay (Decks 7-8)
 
-You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-defiance`, branch
+You're working on the USS Santa Fe, a walkable 3D starship in three.js (repo `dakotamaverick01/uss-santa-fe`, branch
 `main`). First read `docs/neon-handoff.md` (the rules). Start from the latest `main` and tell me the commit you started
 from.
 

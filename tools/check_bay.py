@@ -18,7 +18,7 @@ JS = r"""async () => {
   const go = async (ms, yaw) => { if (yaw !== undefined) player.yaw = yaw; keys.KeyW = true; await wait(ms); keys.KeyW = false; await wait(300); };
   $('intro').hidden = true; player.pitch = 0; window.footstep = () => {};
   // the deck menu to Deck 7, then aft through engineering to the bay door
-  DEFIANCE_DECKS.go(7); await sleep(300); await wait(300);
+  SANTA_FE_DECKS.go(7); await sleep(300); await wait(300);
   ok('the deck menu puts you in Deck 7\'s Lift 2 lobby, engineering built with the bay', LIFT.deck === 7 && ENG.built && SBAY.built && ENG.dg[8], liftLocation());
   at(0, 99.5, Math.PI); await wait(200);
   ok('in main engineering by its aft wall, the bay drawn (its door about to open)', liftLocation() === 'Main engineering · Deck 7' && SBAY.g8.visible, liftLocation() + ', bay shown ' + SBAY.g8.visible);
@@ -65,7 +65,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_DECKS', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_DECKS', timeout=240000)
     res = await pg.evaluate(JS); await b.close()
     bad = 0
     for n, okk, info in res:

@@ -16,12 +16,12 @@ JS1 = r"""async () => {
   $('intro').hidden = true; window.footstep = () => {};
   const seq = []; for (let i = 0; i < 3; i++) { $('alert-btn').click(); seq.push(state.alert); }
   ok('the alert chip cycles green → yellow → red → green', seq.join(',') === 'yellow,red,green', seq.join(','));
-  DEFIANCE_DECKS.go(4, { x: -5, z: 14.2, yaw: 1.2 }); await wait(9000);
+  SANTA_FE_DECKS.go(4, { x: -5, z: 14.2, yaw: 1.2 }); await wait(9000);
   ok('the deck menu puts you at an exact spot', LIFT.deck === 4 && Math.abs(player.x + 5) < 0.3 && Math.abs(player.z - 14.2) < 0.3, LIFT.deck + ' ' + player.x.toFixed(2) + ',' + player.z.toFixed(2));
   $('alert-btn').click(); ok('the chip works away from the bridge (Deck 4)', state.alert === 'yellow', state.alert); $('alert-btn').click(); $('alert-btn').click();
   await sleep(800); const t = $('hx-read').textContent; ok('the corner readout: fps, deck, position code', /^\d+ fps · D4 · 78 P5$/.test(t), t);
   ok('the Note button stays hidden without the page database', $('hx-note-btn').hidden);
-  DEFIANCE_HUDX.saveSpot(); const s = JSON.parse(localStorage.getItem('defiance-place') || 'null');
+  SANTA_FE_HUDX.saveSpot(); const s = JSON.parse(localStorage.getItem('santa-fe-place') || 'null');
   ok('your spot is saved in this browser', s && s.deck === 4 && Math.abs(s.x + 5) < 0.3, JSON.stringify(s));
   return out;
 }"""
@@ -41,9 +41,9 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' else None)
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_HUDX', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_HUDX', timeout=240000)
     res = await pg.evaluate(JS1)
-    await pg.reload(); await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_HUDX', timeout=240000)
+    await pg.reload(); await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_HUDX', timeout=240000)
     res += await pg.evaluate(JS2)
     await pg.screenshot(path=os.environ.get('SHOT', '/tmp/hudx.png'))
     await b.close(); bad = 0

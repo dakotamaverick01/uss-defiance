@@ -101,12 +101,12 @@ background:rgba(0,0,0,.9);border:2px solid var(--signal);border-radius:14px;padd
   ready.then(() => { if (owner && db) nb.hidden = false; });
 
   // ---------- continue where you were ----------
-  const KEY = 'defiance-place';
+  const KEY = 'santa-fe-place';
   const placeDoc = () => db && me ? db.collection('data/users/' + me).doc('place') : null;
   let lastSaved = '';
   function saveSpot() {
     if (!$('intro').hidden || LIFT.inside || LIFT.phase !== 'idle' || (window.ORBIT && ORBIT.on) || state.sitting) return;
-    const n = LIFT.deck, D = window.DEFIANCE_DECKS; if (!D || !D.SPOT[n]) return;
+    const n = LIFT.deck, D = window.SANTA_FE_DECKS; if (!D || !D.SPOT[n]) return;
     const p = { deck: n, x: +player.x.toFixed(2), z: +player.z.toFixed(2), yaw: +player.yaw.toFixed(3), at: Date.now() }, k = `${p.deck}:${p.x}:${p.z}:${p.yaw}`;
     if (k === lastSaved) return; lastSaved = k;
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* storage may be unavailable */ }
@@ -125,11 +125,11 @@ background:rgba(0,0,0,.9);border:2px solid var(--signal);border-radius:14px;padd
     return best && typeof best.deck === 'number' && isFinite(best.x) && isFinite(best.z) ? best : null;
   }
   loadSpot().then((p) => {
-    const D = window.DEFIANCE_DECKS; if (!p || !D || !D.SPOT[p.deck] || !deckOf(p.deck) || !deckOf(p.deck).built || $('intro').hidden) return;
+    const D = window.SANTA_FE_DECKS; if (!p || !D || !D.SPOT[p.deck] || !deckOf(p.deck) || !deckOf(p.deck).built || $('intro').hidden) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'primary hx-continue'; b.textContent = `Continue where you were · Deck ${p.deck}`;
     b.addEventListener('click', () => { if (typeof hideIntro === 'function') hideIntro(); D.go(p.deck, { x: p.x, z: p.z, yaw: p.yaw }); });
     $('board-btn').insertAdjacentElement('beforebegin', b);
   });
 
-  window.DEFIANCE_HUDX = { where, posCode, facing, saveSpot, loadSpot };
+  window.SANTA_FE_HUDX = { where, posCode, facing, saveSpot, loadSpot };
 })();

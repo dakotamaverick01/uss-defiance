@@ -1586,7 +1586,7 @@ function rkFrame() {
   const now = performance.now();
   for (const R of D.rooms) if (R.g && !R.g.visible && !RK.hero[R.s.id] && !RK_LINK[R.s.id]) {
     if (Math.hypot(px - R.x, pz - R.z) < RK_FREE_M) { R.hid = 0; continue; }
-    if (!R.hid) R.hid = now; else if (now - R.hid > (window.DEFIANCE_RKFREE_MS || RK_FREE_MS)) { rkFreeRoom(R); break; } }
+    if (!R.hid) R.hid = now; else if (now - R.hid > (window.SANTA_FE_RKFREE_MS || RK_FREE_MS)) { rkFreeRoom(R); break; } }
   const see = (R) => R.door.open > 0.01 || rkIn(R, px, pz);
   for (const R of D.rooms) if (R.g) { const L = RK_LINK[R.s.id], O = L && (R.link || (R.link = D.rooms.find((o) => o.s.id === L)));
     const v = see(R) || !!(O && see(O)); if (R.g.visible !== v) R.g.visible = v;

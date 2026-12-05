@@ -184,9 +184,9 @@ async def run():
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = await b.new_context(viewport={'width': 1280, 'height': 720}); pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-    await pg.add_init_script('window.DEFIANCE_NO_BATCH = 1;')
+    await pg.add_init_script('window.SANTA_FE_NO_BATCH = 1;')
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=180000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=180000)
     res = await pg.evaluate(CHECK_JS); await b.close()
   bad = 0
   for name, ok, info in res:

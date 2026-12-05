@@ -58,7 +58,7 @@ async def run():
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = await (await b.new_context(viewport={'width': 640, 'height': 360})).new_page(); pg.on('pageerror', lambda e: print('ERR', str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and print('console:', m.text[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     for name, c in CLIPS.items():
       if only and name not in only: continue
       r = await pg.evaluate(JS, [c[0], c[1:], sr]); pcm = base64.b64decode(r['b64']); path = os.path.join(outdir, name + '.wav'); wav(path, pcm, sr)

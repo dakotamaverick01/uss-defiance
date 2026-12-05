@@ -216,7 +216,7 @@ scrubber, whole-day stack, follow one person, the drill, the week), calls card s
 headless Chrome (/tmp tour script: bridge -> 2 -> 4 -> 7 -> 4 -> 1): nothing was ever freed, so after a tour every deck's
 shapes and images stayed on the graphics chip and ~560 MB of canvases sat in memory. js/decks.js now: `deckMemChanged`
 (lift.js liftSetDeck, after the visibility switch) unparks the new deck's screens, unpacks its packed canvases (the deck is
-held hidden until they're in, a lift ride's worth) and, 8 s later (window.DEFIANCE_EVICT_MS), `deckEvict`: every hidden
+held hidden until they're in, a lift ride's worth) and, 8 s later (window.SANTA_FE_EVICT_MS), `deckEvict`: every hidden
 deck root's geometries and textures not also used by the current deck / lift / exterior are dispose()d (three.js re-uploads
 on next draw), its `screens` canvases shrink to 1 px (s.parked; redrawn by drawScreen on return), and its canvases of
 512x512 or more (not screens, not RK.A, which keeps red-alert copies) are packed to PNG (deckPack; DECKFROZEN) and shrunk;
@@ -225,7 +225,7 @@ once atlases marked userData.static (kitAtlas: corridor signs and door labels; c
 core.js texHalf's half-size copy; texHalf's getter no longer redraws from a 1 px canvas. corrkit ckScreensRed sizes its red
 copy with deckCanvasSize (a packed canvas's real size). Result on the same tour: canvases ~220 MB at the end (~300 MB on
 Deck 7, where engineering's live display art stays), and only the current deck on the graphics chip. decknav.js: the landing
-screen has "Or start on a deck" (2 Officers, 3 Medical, 4 Crew, 7 Engineering, 8 Shuttlebay; DEFIANCE_DECKS.go). Checks:
+screen has "Or start on a deck" (2 Officers, 3 Medical, 4 Crew, 7 Engineering, 8 Shuttlebay; SANTA_FE_DECKS.go). Checks:
 check_lifts 10/10, check_deck4 42/42 (alone), a leave-and-return test (start on Deck 4, go to Decks 2 and 7, red alert while away, back): same pictures, no errors. check_stations was running when the session stopped.
 
 **Crew stage 3, part 1: figures in the ship (Dec 1).** index.html loads roster.js and crewsim.js after shipgeo, and the new
@@ -245,7 +245,7 @@ R.obs and the door; a spot is kept while the person stays. Only in drawn sectors
 deck root is hidden (unpacking) or the lift stub shows; the nearest 40. Kit-room doors open for crew (render.js: `d.crewT >
 elapsed`). collision.js: `CREW_OBS` (people standing within 8 m, r 0.25). core.js `shipDate()`: the ledger's time once
 ready; engdisp's watch and ship's clock, the CIC clock, the lounge clock and bell use it. The checks pin the ledger with
-window.DEFIANCE_CREW_SEED / DEFIANCE_CREW_START. tools/check_crew.py (9 checks: ledger builds and runs, clock, bridge crewed
+window.SANTA_FE_CREW_SEED / SANTA_FE_CREW_START. tools/check_crew.py (9 checks: ledger builds and runs, clock, bridge crewed
 13-14 all drawn, crew add ~3 draws, standing crew stop you, walkers drawn on Deck 4, memory falls back after Deck 4 -> 7 -> 4,
 no page or console errors) and three pictures. Not yet: hero rooms' crews (static crews stay), lift doors opening for crew,
 the look-at label, CS_TUNE (Deck 4 by day still thin: often 0-3 walkers on the whole deck).
@@ -270,7 +270,7 @@ engineering end (phone memory, open item 8); intermittent flicker, worse when lo
 long walk. Measured headless (390x760 phone view): opening the navigator adds nothing; the growth is the standard rooms,
 built within 9 m as you pass and never freed (machinery rooms 8-10 MB of geometry each, cabins ~1 MB; a walk past all 85
 of Deck 4's took geometry from ~75 to ~200 MB). roomkit.js rkFreeRoom: a standard room (not a hero or linked room) hidden
-for 20 s (RK_FREE_MS; window.DEFIANCE_RKFREE_MS for checks) and over 30 m away is freed, one a frame: removed, geometries
+for 20 s (RK_FREE_MS; window.SANTA_FE_RKFREE_MS for checks) and over 30 m away is freed, one a frame: removed, geometries
 disposed, its walls/obstacles taken out of the deck's collision lists, its look-at targets out of hitVolumes; it builds
 again as you come near. Checked: a 160-stop tour with 3 s freed 588 rooms and rebuilt them as needed, no detached look-at
 targets; check_deck4 42/42.

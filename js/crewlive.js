@@ -22,7 +22,7 @@ function crewLiveBoot() {
   const done = () => { CREWLIVE.graphMs = Math.round(performance.now() - t0);
     try {
       const map = crewSimMap((d) => G[d] || null);
-      CREWLIVE.S = crewSimCreate({ map, warm: 'slice', seed: window.DEFIANCE_CREW_SEED !== undefined ? window.DEFIANCE_CREW_SEED : (Math.random() * 1e9) >>> 0, start: window.DEFIANCE_CREW_START }); // (the checks pin both) CREWLIVE.state = 'warm'; CL.t0 = performance.now();
+      CREWLIVE.S = crewSimCreate({ map, warm: 'slice', seed: window.SANTA_FE_CREW_SEED !== undefined ? window.SANTA_FE_CREW_SEED : (Math.random() * 1e9) >>> 0, start: window.SANTA_FE_CREW_START }); // (the checks pin both) CREWLIVE.state = 'warm'; CL.t0 = performance.now();
     } catch (e) { CREWLIVE.state = 'failed'; CREWLIVE.err = String(e); console.warn('crew: ledger failed', e); } };
   // here, a deck per idle moment (100-220 ms each)
   const here = () => { CREWLIVE.how = 'here'; let d = 3; const next = () => { if (d > 9) return done(); try { const g = shipCorridorGraph(d); if (g) G[d] = g; } catch (e) { console.warn('crew: graph', d, e); } d++; (window.requestIdleCallback || setTimeout)(next); }; next(); };

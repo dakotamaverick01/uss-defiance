@@ -5,7 +5,7 @@
 // Files share one global scope and load in order (see index.html); this one loads last.
 'use strict';
 (function () {
-  const KEY = 'defiance-perf', DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const KEY = 'santa-fe-perf', DPR = Math.min(window.devicePixelRatio || 1, 2);
   const opt = Object.assign({ res: 'standard', ao: false, aa: true, screens: 'normal', auto: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* storage may be unavailable */ } };
   // settings version 2 (Nov 27): edge smoothing on by default. It costs little frame rate on a desktop and looks much
@@ -124,8 +124,8 @@
     Object.assign(opt, keep); apply(); save();
     $('pf-res').innerHTML = '<table><tr><td>Test</td><td>fps</td><td>ms</td><td>proc.</td></tr>' + out.map(([nm, r]) => `<tr><td>${nm}</td><td>${Math.round(r.fps)}</td><td>${r.avg.toFixed(1)}</td><td>${r.cpu.toFixed(1)}</td></tr>`).join('') + '</table>';
     btn.textContent = 'Run speed test again'; btn.disabled = false; dyn.testing = false; info();
-    window.DEFIANCE_PERF.last = out;
+    window.SANTA_FE_PERF.last = out;
   }
   $('pf-test').addEventListener('click', speedTest);
-  window.DEFIANCE_PERF = { opt, apply, speedTest, dyn, dynStep, toggle, el };
+  window.SANTA_FE_PERF = { opt, apply, speedTest, dyn, dynStep, toggle, el };
 })();

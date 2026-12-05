@@ -79,7 +79,7 @@ JS = r"""async () => {
   const L = ENG.L, d = L.data; let lit = 0, tot = 0; for (let i = 0; i < d.length; i += 4) { tot++; if (d[i] + d[i + 1] + d[i + 2] > 30) lit++; }
   ok('one computed light for Decks 5-7, the same on each', BKD[5] && BKD[6] && BKD[7] && BKD[5].pr === BKD[7].pr && BAKE.decks[5].ok && BAKE.decks[6].ok && BAKE.decks[7].ok, L.dims.join('x') + ', ' + Math.round(100 * lit / tot) + '% of probe faces lit');
   // speed pass: auto resolution steps down when frames are slow and back up after easy seconds
-  { const P = window.DEFIANCE_PERF, D = P.dyn, pr0 = renderer.getPixelRatio(); D.force = true; D.lastChange = 0; P.dynStep(40, 50, 1e7); const prA = renderer.getPixelRatio(); P.dynStep(40, 50, 1e7); const pr1 = renderer.getPixelRatio();
+  { const P = window.SANTA_FE_PERF, D = P.dyn, pr0 = renderer.getPixelRatio(); D.force = true; D.lastChange = 0; P.dynStep(40, 50, 1e7); const prA = renderer.getPixelRatio(); P.dynStep(40, 50, 1e7); const pr1 = renderer.getPixelRatio();
     D.lastChange = 0; for (let i = 0; i < 7; i++) P.dynStep(12, 20, 2e7); const prB = renderer.getPixelRatio(); P.dynStep(12, 20, 2e7); const pr2 = renderer.getPixelRatio(); D.force = false; D.k = 1; P.apply();
     ok('auto resolution: fewer pixels after two slow seconds (not one), back up after eight easy seconds (not seven)', prA === pr0 && pr1 < pr0 * 0.9 && prB === pr1 && pr2 > pr1, [pr0, prA, pr1, prB, pr2].map((v) => v.toFixed(2)).join(' -> ')); }
   // Lift 1 to Deck 5 opens onto the deck itself since stage B part 2 (the saucer, D5; check_deck5 walks it)
@@ -95,7 +95,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     res = await pg.evaluate(JS); await b.close()
     bad = 0
     for n, okk, info in res:

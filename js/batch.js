@@ -19,12 +19,12 @@
 // uses edge wear (that effect reads the part's own orientation). Probe-lit materials read light by world position, so
 // merged parts are lit exactly as before. Walls that stop you clicking through them (OCCLUDERS) merge only with other
 // such walls, and the merged object takes their place in that list.
-// window.DEFIANCE_NO_BATCH (or #nobatch) turns it off, for checks that look at each part on its own.
+// window.SANTA_FE_NO_BATCH (or #nobatch) turns it off, for checks that look at each part on its own.
 // Files share one global scope and load in order (see index.html).
 'use strict';
 
 const BATCH = { before: 0, after: 0, groups: 0, passes: {} };
-const BATCH_OFF = !!window.DEFIANCE_NO_BATCH || location.hash === '#nobatch';
+const BATCH_OFF = !!window.SANTA_FE_NO_BATCH || location.hash === '#nobatch';
 const BATCH_ATTRS = ['uv', 'uvLM']; // texture coordinates carried over (position and normal always are)
 
 // Merge the fixed meshes under `top`. opts: movers (Set of moving groups: what rides on one merges in its frame),

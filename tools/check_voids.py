@@ -20,10 +20,10 @@ JS = r"""async ([only]) => {
   $('intro').hidden = true; window.footstep = () => {}; const shots = [];
   for (const V of VOIDS) { if (only.length && !only.includes(V.key)) continue;
     for (const n of V.levels) { const id = V.ids[n];
-      DEFIANCE_DECKS.go(n); await wait(9000);
+      SANTA_FE_DECKS.go(n); await wait(9000);
       const D = RK.decks[n], R = D && D.rooms.find((r) => r.s.id === id); if (!R) { ok(`${id}: a room with a door`, false, 'no room'); continue; }
       const nIn = [-R.d.n[1], -R.d.n[0]], f = (k) => [R.x + nIn[0] * k, R.z + nIn[1] * k], o = f(-1.4);
-      DEFIANCE_DECKS.go(n, { x: o[0], z: o[1], yaw: Math.atan2(-nIn[0], -nIn[1]) }); await wait(1500);
+      SANTA_FE_DECKS.go(n, { x: o[0], z: o[1], yaw: Math.atan2(-nIn[0], -nIn[1]) }); await wait(1500);
       if (!R.g) { ok(`${id}: builds at its door`, false, 'not built'); continue; }
       const p = [3.0, 2.6, 2.2, 1.8].map(f).find((q) => rkIn(R, q[0], q[1]) && !R.obs.some((o) => Math.hypot(o.x - q[0], o.z - q[1]) < o.r + 0.35)) || f(1.8); await walkTo(p[0], p[1], 7000); await wait(1500);
       const inside = rkIn(R, player.x, player.z) && R.g.visible; ok(`${id}: walk in through the door`, inside, player.x.toFixed(2) + ',' + player.z.toFixed(2));
@@ -49,11 +49,11 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' else None)
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_HUDX', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_HUDX', timeout=240000)
     res = await pg.evaluate(JS, [ONLY])
     shots = os.environ.get('SHOTS', '/tmp/void-shots'); os.makedirs(shots, exist_ok=True)
     for id, x, z, yaw, pitch, n in (await pg.evaluate('window.VD_SHOTS')):
-      await pg.evaluate("""([n, x, z, yaw, pitch]) => { DEFIANCE_DECKS.go(n, { x, z, yaw }); player.pitch = pitch; }""", [n, x, z, yaw, pitch])
+      await pg.evaluate("""([n, x, z, yaw, pitch]) => { SANTA_FE_DECKS.go(n, { x, z, yaw }); player.pitch = pitch; }""", [n, x, z, yaw, pitch])
       await pg.wait_for_timeout(3500); await pg.screenshot(path=os.path.join(shots, id + '.png')); print('shot', id)
     await b.close(); bad = 0
     for n, okk, info in res: print(('PASS ' if okk else 'FAIL ') + n + (f'  [{info}]' if info else '')); bad += 0 if okk else 1

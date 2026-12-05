@@ -140,7 +140,7 @@ Costs are rough, in the same "points of weekly usage" as the visual overhaul pla
 
 Stage 4 can move earlier as soon as the SVG is in hand.
 
-**At the end of every stage:** the branch is pushed, the live artifact is updated at the same link, a before/after screenshot sheet is made, and `uss-defiance-for-grok.md` is refreshed (Grok can see it but not edit). Every station is checked at phone and desktop size with `tools/check_stations.py`, and I look at the renders myself before showing you.
+**At the end of every stage:** the branch is pushed, the live artifact is updated at the same link, a before/after screenshot sheet is made, and `uss-santa-fe-for-grok.md` is refreshed (Grok can see it but not edit). Every station is checked at phone and desktop size with `tools/check_stations.py`, and I look at the renders myself before showing you.
 
 ## Calls I made (correct any)
 

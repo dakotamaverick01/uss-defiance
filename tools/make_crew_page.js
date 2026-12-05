@@ -71,7 +71,7 @@ ul.calls{margin:8px 0 0;padding-left:20px;color:var(--ink2)}ul.calls li{margin:4
 .nl{list-style:none;padding:0;margin:10px 0 0}.nl li{background:#211a17;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px;white-space:pre-wrap}.nl li small{display:block;color:var(--ink3);margin-top:4px}.nl li button{margin:6px 0 0;min-height:36px;background:var(--line);color:var(--ink);font-size:14px}
 .rp{margin-top:12px;background:#17222a;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;font-size:15px;white-space:pre-wrap}.rp b{color:var(--teal)}
 </style></head><body><main>
-<h1>USS DEFIANCE · CREW ROSTER</h1>
+<h1>USS SANTA_FE · CREW ROSTER</h1>
 <p class="sub">Crew stages 1 and 2 of 5: the ship’s company as data (js/roster.js) and the ship’s day as logic (js/crewsim.js). Who they are, where they stand watch, where they go at red alert, where they sleep, and now a whole day of them moving about, worked out by the same code the ship will run. Still no 3D figures (stage 3). Leave notes in the boxes and I’ll work them in.</p>
 <div id="app"></div>
 </main>

@@ -18,7 +18,7 @@ SPOTS = [  # name, deck, x, z, yaw (yaw 0 looks forward)
 ]
 JS = r"""async ([n, x, z, yaw]) => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  if (LIFT.deck !== n) { window.DEFIANCE_DECKS.go(n); await sleep(400); for (let i = 0; i < 300 && LIFT.deck !== n; i++) await sleep(100); }
+  if (LIFT.deck !== n) { window.SANTA_FE_DECKS.go(n); await sleep(400); for (let i = 0; i < 300 && LIFT.deck !== n; i++) await sleep(100); }
   player.x = x; player.z = z; player.y = floorH(x, z) + EYE; player.yaw = yaw; player.pitch = 0.02; walk.vx = walk.vz = 0; await sleep(600);
   const S = SHELL[n], count = (all) => { let d = 0, t = 0; S.sec.groups.forEach((g) => g.traverse((o) => { if (o.isMesh && (all || shown(o))) { d++; const q = o.geometry, c = q.index ? q.index.count : q.attributes.position.count; t += c / 3 * (o.isInstancedMesh ? o.count : 1); } })); return [d, Math.round(t)]; };
   return { stats: S.stats, here: S.sec.cur, shown: count(false), all: count(true), loc: liftLocation() };
@@ -29,7 +29,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_DECKS', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_DECKS', timeout=240000)
     await pg.evaluate("() => { $('intro').hidden = true; window.footstep = () => {}; }")
     shots = os.environ.get('SHOTS', '/tmp/sector-shots'); os.makedirs(shots, exist_ok=True); bad = 0
     for name, n, x, z, yaw in SPOTS:

@@ -260,7 +260,7 @@ function bakeFor(m, mode) {
 buildAtlas(1);
 BAKE.ready = (async () => {
   await SURF.ready(); // textures first, so every material is final before it is patched
-  if (window.DEFIANCE_NO_BAKE) throw new Error('bake disabled');
+  if (window.SANTA_FE_NO_BAKE) throw new Error('bake disabled');
   // every built deck's files, side by side; only Deck 1's are needed to start
   const loads = Object.values(DECKS).filter((d) => d.built && !d.light).map((d) => bakeFetch(d.n).catch((e) => console.warn('Deck ' + d.n + ' bake unavailable:', e.message)));
   await Promise.all(loads);

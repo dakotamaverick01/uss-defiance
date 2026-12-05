@@ -21,7 +21,7 @@ async def run():
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'])
     pg = await (await b.new_context(viewport={'width': 640, 'height': 360})).new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     async def frames(k): await pg.evaluate(FRAMES, k); await pg.wait_for_function(f'window.__f >= {k}', timeout=240000)
     async def go(d, x, z): await pg.evaluate(GO, [d, x, z]); await frames(40)
     now = lambda: pg.evaluate("() => JSON.parse(JSON.stringify(shipNow()))")

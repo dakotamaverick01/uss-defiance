@@ -24,7 +24,7 @@ async def run():
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = await (await b.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: print('ERR', str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     r = await pg.evaluate(JS, [N, P, T]); await b.close()
     print(f"Deck {view}: {r['calls']} draw calls, {r['triangles']} triangles")
     for k, v in sorted(r['tally'].items(), key=lambda x: (-x[1], x[0])): print(f'{v:4d}  {k}')

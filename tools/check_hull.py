@@ -65,7 +65,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     res = await pg.evaluate(JS)
     shots = os.environ.get('SHOTS', '/tmp/hull-shots'); os.makedirs(shots, exist_ok=True)
     for name, n, x, z, yaw in SHOTS:

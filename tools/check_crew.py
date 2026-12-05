@@ -20,7 +20,7 @@ JS = r"""async () => {
   // draws a frame: perf.js clears the counters every frame, so hold that off for a few frames and average
   const delta = async () => { CREWLIVE.hide = true; const a = await calls(); CREWLIVE.hide = false; const b = await calls(); return [a, b - a]; };
   const calls = async () => { await wait(300); const I = renderer.info, r0 = I.reset; I.reset = () => {}; r0.call(I); let f = 0; const tick = () => { f++; if (f < 6) requestAnimationFrame(tick); }; requestAnimationFrame(tick); while (f < 6) await sleep(20); const c = Math.round(I.render.calls / 5); I.reset = r0; return c; };
-  $('intro').hidden = true; window.footstep = () => {}; window.DEFIANCE_EVICT_MS = 2500;
+  $('intro').hidden = true; window.footstep = () => {}; window.SANTA_FE_EVICT_MS = 2500;
   // the ledger: built in the background and warmed up a slice a frame
   { const t0 = performance.now(); while (!(CREWLIVE.S && CREWLIVE.S.ready) && CREWLIVE.state !== 'failed' && performance.now() - t0 < 120000) await sleep(200);
     const S = CREWLIVE.S; ok('the ledger builds off the critical path (' + CREWLIVE.how + ', graphs ' + CREWLIVE.graphMs + ' ms, warm-up ' + CREWLIVE.warmMs + ' ms) and runs', S && S.ready && S.people.length === 200,
@@ -113,9 +113,9 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' else None)
-    await pg.add_init_script('window.DEFIANCE_CREW_SEED = 7; window.DEFIANCE_CREW_START = ' + os.environ.get('CREW_START', '18.6') + ';')
+    await pg.add_init_script('window.SANTA_FE_CREW_SEED = 7; window.SANTA_FE_CREW_START = ' + os.environ.get('CREW_START', '18.6') + ';')
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     res = [] if os.environ.get('SHOTS_ONLY') else await pg.evaluate(JS)
     if os.environ.get('SHOTS_ONLY'): await pg.wait_for_function('window.CREWLIVE && CREWLIVE.S && CREWLIVE.S.ready', timeout=180000)
     shots = os.environ.get('SHOTS', '/tmp/crew-shots'); os.makedirs(shots, exist_ok=True)

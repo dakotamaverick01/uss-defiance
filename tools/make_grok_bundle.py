@@ -1,7 +1,7 @@
-# Builds uss-defiance-for-grok.md: one read-only file with the docs and all source, for outside review.
+# Builds uss-santa-fe-for-grok.md: one read-only file with the docs and all source, for outside review.
 # usage: python3 tools/make_grok_bundle.py [out]
 import subprocess, sys, os
-out = sys.argv[1] if len(sys.argv) > 1 else 'uss-defiance-for-grok.md'
+out = sys.argv[1] if len(sys.argv) > 1 else 'uss-santa-fe-for-grok.md'
 branch = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True, text=True).stdout.strip()
 commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
 DOCS = ['README.md', 'docs/superpowers/specs/2026-11-22-captain-sim-design.md', 'docs/superpowers/plans/2026-11-22-stage1-ship-state.md', 'docs/interface-style-sheet.md']

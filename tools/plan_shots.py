@@ -23,7 +23,7 @@ async def run():
       pg = await (await b.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
       await pg.add_init_script('window.PLANET_RES=256;')
       await pg.route('**/*', route); await pg.goto('https://example.test/')
-      await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=180000)
+      await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=180000)
       for red in (False, True):
         u = await pg.evaluate(MSD, red)
         open(f'{out}-msd-{"red" if red else "green"}.png', 'wb').write(base64.b64decode(u.split(',')[1]))

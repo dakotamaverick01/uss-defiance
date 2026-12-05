@@ -159,7 +159,7 @@ function navBuildUI() {
   $('nv-go').addEventListener('click', () => { if (!NAV.plan) return; NAV.legs = NAV.plan; NAV.li = 0; navTrailClear(); beep([880, 1320], 0.05, 0.035); navClose();
     toast(NAV.legs[0].liftOnly ? `${NAV.legs[0].then}; the lights pick up when you step out.` : NAV.legs.length > 1 ? `Follow the lights to ${NAV.legs[0].name}, then Deck ${NAV.legs[1].n}.` : `Follow the lights to ${NAV.legs[0].name}.`, 'Navigation'); });
   // straight there (Dec 4): to the chosen room's door or lift lobby, no walk (decknav.js doorSpot / go)
-  $('nv-jump').addEventListener('click', () => { const t = NAV.sel, D = window.DEFIANCE_DECKS; if (!t || t.kind === 'crew' || !D) return; const at = D.doorSpot(t.n, t.node);
+  $('nv-jump').addEventListener('click', () => { const t = NAV.sel, D = window.SANTA_FE_DECKS; if (!t || t.kind === 'crew' || !D) return; const at = D.doorSpot(t.n, t.node);
     NAV.sel = null; NAV.plan = null; navStop(); navClose(); D.go(t.n, at || undefined); });
   $('nv-clear').addEventListener('click', () => { NAV.sel = null; NAV.plan = null; navStop(); navList(); navRouteText(); navDraw(); });
   window.addEventListener('resize', () => { if (!el.hidden) navDraw(); });

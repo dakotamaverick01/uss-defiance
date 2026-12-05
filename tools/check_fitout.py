@@ -19,7 +19,7 @@ JS = r"""async ([deck, walkIds, only]) => {
   const walkTo = async (x, z, ms) => { const e = elapsed + (ms || 6000) / 1000; while (elapsed < e) { const dx = x - player.x, dz = z - player.z; if (Math.hypot(dx, dz) < 0.3) break; player.yaw = Math.atan2(-dx, -dz); keys.KeyW = true; await sleep(30); } keys.KeyW = false; await wait(200); };
   const calls = async () => { await wait(300); const I = renderer.info, r0 = I.reset; I.reset = () => {}; r0.call(I); let f = 0; const tick = () => { f++; if (f < 6) requestAnimationFrame(tick); }; requestAnimationFrame(tick); while (f < 6) await sleep(20); const c = Math.round(I.render.calls / 5), t = Math.round(I.render.triangles / 5); I.reset = r0; return [c, t]; };
   $('intro').hidden = true; window.footstep = () => {};
-  DEFIANCE_DECKS.go(deck); await wait(10000);
+  SANTA_FE_DECKS.go(deck); await wait(10000);
   const ids = Object.keys(RK_FX.rooms).filter((id) => id.startsWith(deck + '-') && (!only.length || only.includes(id))), D = RK.decks[deck];
   const rows = [];
   for (const id of ids) {
@@ -45,7 +45,7 @@ async def run():
     pg = await (await b.new_context(viewport={'width': 960, 'height': 540})).new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' else None)
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED && window.DEFIANCE_HUDX', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED && window.SANTA_FE_HUDX', timeout=240000)
     res = await pg.evaluate(JS, [DECK, WALK, ONLY])
     shots = os.environ.get('SHOTS', '/tmp/fitout-shots'); os.makedirs(shots, exist_ok=True)
     for id in WALK:

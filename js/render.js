@@ -75,7 +75,7 @@ try {
     POST.kind = 'three';
   }
 } catch (e) { console.warn('Post-processing unavailable', e); composer = null; POST.kind = 'none'; }
-window.DEFIANCE_POST = POST;
+window.SANTA_FE_POST = POST;
 
 // attract mode: a slow glide around the bridge while the title card is up
 let attract = true, attractT = 0;
@@ -83,7 +83,7 @@ const _lc = new THREE.Vector3();
 const ATTRACT_LOOK = new THREE.Vector3();
 
 // ---------- hero shots: fixed cameras for judging each visual stage side by side ----------
-// Call DEFIANCE_HERO(1..6) from the console (or a test); DEFIANCE_HERO(0) returns to normal play.
+// Call SANTA_FE_HERO(1..6) from the console (or a test); SANTA_FE_HERO(0) returns to normal play.
 const HERO_SHOTS = [
   { name: 'Bridge wide', p: [-2.9, 1.8, 4.3], t: [1.0, 1.15, -4.6] },
   { name: "Captain's view", p: [0, DAIS.h + 1.16, 0.48], t: [0, 1.62, -5.2] },
@@ -96,7 +96,7 @@ const HERO_SHOTS = [
 ];
 let heroCam = null;
 const _heroHidden = [];
-window.DEFIANCE_HERO = function (n) {
+window.SANTA_FE_HERO = function (n) {
   _heroHidden.splice(0).forEach(([el, v]) => { el.style.visibility = v; });
   const S = HERO_SHOTS[n - 1];
   if (!S) { heroCam = null; setAlert('green'); return null; }
@@ -353,6 +353,6 @@ requestAnimationFrame(frame);
 BAKE.ready.then((ok) => {
   if (ok) { renderer.shadowMap.enabled = false; applyLights(); } else { fallbackLights(); DECALS.forEach((m) => { m.visible = true; }); applyLights(); }
   // checks that look at every deck at once ask for them all to be built now (normally each is built on its first visit)
-  if (window.DEFIANCE_BUILD_ALL) Object.values(DECKS).forEach((d) => deckBuild(d.n));
-  window.DEFIANCE_BAKED = ok ? 'baked' : 'fallback';
+  if (window.SANTA_FE_BUILD_ALL) Object.values(DECKS).forEach((d) => deckBuild(d.n));
+  window.SANTA_FE_BAKED = ok ? 'baked' : 'fallback';
 });

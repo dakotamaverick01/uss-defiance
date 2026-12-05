@@ -169,5 +169,5 @@ function deckDropStatic() {
 function deckMemChanged(root) {
   deckUnpark(root); clearTimeout(DECKMEM.timer);
   if (root) { const p = deckUnpack(root); if (DECKMEM.waiting !== root) { DECKMEM.waiting = root; root.visible = false; p.then(() => { if (DECKMEM.waiting === root) DECKMEM.waiting = null; root.visible = typeof LIFT !== 'undefined' && deckOf(LIFT.deck) && deckOf(LIFT.deck).root() === root; }); } }
-  DECKMEM.timer = setTimeout(() => { deckEvict(); deckDropStatic(); }, window.DEFIANCE_EVICT_MS || 8000);
+  DECKMEM.timer = setTimeout(() => { deckEvict(); deckDropStatic(); }, window.SANTA_FE_EVICT_MS || 8000);
 }

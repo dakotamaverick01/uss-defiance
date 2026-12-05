@@ -21,7 +21,7 @@ async def run():
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'])
     pg = await (await b.new_context(viewport={'width': 640, 'height': 360})).new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/*', route); await pg.goto('https://example.test/')
-    await pg.wait_for_function('typeof window.DEFIANCE_HERO === "function" && window.DEFIANCE_BAKED', timeout=240000)
+    await pg.wait_for_function('typeof window.SANTA_FE_HERO === "function" && window.SANTA_FE_BAKED', timeout=240000)
     await pg.evaluate("() => { hideIntro(); window.__d = []; const f = FEEL.rig.door; FEEL.rig.door = function (o, h, v, p) { window.__d.push([o, h, v, p]); return f.apply(this, arguments); }; }")
     await pg.wait_for_timeout(500)
     ok(await pg.evaluate("() => !!(AC && FEEL.rig && AC.state === 'running')"), 'the audio starts and feel.js has its rig')

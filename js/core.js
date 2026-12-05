@@ -4,7 +4,7 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-if (typeof THREE === 'undefined') { window.DEFIANCE_FAILED = true; $('nogl').hidden = false; $('intro').hidden = true; throw new Error('three.js failed to load'); }
+if (typeof THREE === 'undefined') { window.SANTA_FE_FAILED = true; $('nogl').hidden = false; $('intro').hidden = true; throw new Error('three.js failed to load'); }
 // Keep the r128 colour behaviour (hex colours used as-is) until Stage 1 moves the ship to a fully colour-managed pipeline.
 THREE.ColorManagement.enabled = false;
 
@@ -27,7 +27,7 @@ const canvas = $('view');
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-} catch (e) { window.DEFIANCE_FAILED = true; $('nogl').hidden = false; $('intro').hidden = true; throw e; }
+} catch (e) { window.SANTA_FE_FAILED = true; $('nogl').hidden = false; $('intro').hidden = true; throw e; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -38,7 +38,7 @@ const isMobile = isTouch || Math.min(window.innerWidth, window.innerHeight) < 60
 // Picture quality (roadmap F5): 'phone', 'desktop' or 'cinematic', chosen in the performance panel (P, perf.js) and
 // remembered in this browser. Read this early because Deck 2's exterior model is built to it (deck2.js extOpts).
 const QUALITY = (() => {
-  let t = window.DEFIANCE_QUALITY; try { t = t || (JSON.parse(localStorage.getItem('defiance-perf')) || {}).quality; } catch (e) { /* storage may be unavailable */ }
+  let t = window.SANTA_FE_QUALITY; try { t = t || (JSON.parse(localStorage.getItem('santa-fe-perf')) || {}).quality; } catch (e) { /* storage may be unavailable */ }
   return { tier: ['phone', 'desktop', 'cinematic'].includes(t) ? t : (isMobile ? 'phone' : 'desktop') };
 })();
 const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
