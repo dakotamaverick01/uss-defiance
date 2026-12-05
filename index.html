@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USS Santa Fe Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Oxanium:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one full-screen 3D view; thin HUD pinned to the edges; station panel as a chamfered glass sheet (bottom on phones, right card on wide screens). Single warm-dark look by design. */
+:root {
+  --void: #000000;
+  --glass: rgba(0, 0, 0, 0.88);
+  --rule: #2B2229;
+  --ink: #F5E6CF;
+  --ink-dim: #9A8678;
+  --signal: #E8A06A;
+  --signal-rgb: 232, 160, 106;
+  --ice: #B693C4;
+  --tan: #D9B07E;
+  --butter: #F2C88F;
+  --plum: #7E5C8E;
+  --f-display: 'Antonio', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  --f-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: var(--void); color: var(--ink); overflow: hidden; overscroll-behavior: none; }
+body { font-family: var(--f-body); font-size: 14px; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.wordmark { font-family: var(--f-display); font-weight: 600; font-size: 15px; letter-spacing: 0.22em; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+.locator { margin-top: 3px; font-family: var(--f-display); font-size: 13px; letter-spacing: 0.08em; color: var(--ink-dim); text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+@media (max-width: 480px) { .reg-inline { display: none; } .chip-long { display: none; } }
+@media (min-width: 481px) { .chip-short { display: none; } }
+.hud-right { display: flex; gap: 8px; align-items: center; pointer-events: auto; }
+.chip {
+  font-family: var(--f-display); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 7px 14px; color: #000; background: var(--signal); border-radius: 15px; white-space: nowrap;
+  border: 0; cursor: pointer; min-height: 32px;
+}
+.icon-btn {
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; padding: 0;
+  font-family: var(--f-display); font-weight: 700; font-size: 16px; color: var(--ink);
+  background: var(--glass); border: 0; border-radius: 17px; box-shadow: inset 0 0 0 2px var(--tan);
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn[aria-pressed="false"] { color: var(--ink-dim); }
+.icon-btn:focus-visible, .act:focus-visible, .primary:focus-visible, .close:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.reticle { position: fixed; left: 50%; top: 50%; width: 8px; height: 8px; margin: -5px 0 0 -5px; border: 1px solid rgba(255,240,220,.6); border-radius: 50%; pointer-events: none; z-index: 3; transition: transform .15s, border-color .15s; }
+.reticle.live { transform: scale(1.8); border-color: var(--signal); }
+.hint {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, 22px); z-index: 3; pointer-events: none;
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink);
+  background: var(--glass); border: 1px solid rgba(var(--signal-rgb), 0.45); padding: 6px 10px; white-space: nowrap;
+}
+
+.stick { position: fixed; width: 116px; height: 116px; border-radius: 50%; z-index: 4; pointer-events: none;
+  border: 1px solid rgba(255,240,220,.25); background: rgba(18,15,12,.35); }
+.stick.ghost { left: calc(env(safe-area-inset-left, 0px) + 24px); bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); opacity: .6; }
+.stick.ghost::after { content: "Move"; position: absolute; left: 0; right: 0; top: calc(100% + 6px); text-align: center; font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.stick.live { margin: -58px 0 0 -58px; opacity: 1; }
+.knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(var(--signal-rgb), .3); border: 1px solid var(--signal); }
+
+.panel {
+  position: fixed; z-index: 6;
+  left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  max-height: 48%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #000; border: 0; border-left: 18px solid var(--signal); border-top: 10px solid var(--signal); border-radius: 30px 0 0 0;
+  padding: 14px 16px 18px 16px; user-select: text; -webkit-user-select: text;
+  box-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+.panel-bar { display: flex; gap: 6px; margin: 10px 0 0; }
+.panel-bar span { height: 10px; background: var(--plum); flex: 1; border-radius: 0 5px 5px 0; }
+.panel-bar span:first-child { flex: 0 0 42%; background: var(--tan); border-radius: 0; }
+.panel-bar span:nth-child(2) { flex: 0 0 16%; background: var(--ice); border-radius: 0; }
+.panel-head { position: relative; }
+@media (min-width: 720px) {
+  .panel { left: auto; width: 390px; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); max-height: 72%; }
+}
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.eyebrow { margin: 0; font-family: var(--f-display); font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--tan); }
+.panel h2 { margin: 2px 0 0; font-family: var(--f-display); font-weight: 600; font-size: 28px; letter-spacing: .06em; color: var(--signal); text-transform: uppercase; text-wrap: balance; }
+.close { flex: none; width: 56px; height: 34px; border: 0; border-radius: 17px; background: var(--ice); color: #000; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
+.readouts { display: grid; grid-template-columns: max-content 1fr; gap: 7px 14px; margin: 14px 0 0; }
+.readouts dt { font-family: var(--f-display); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tan); padding-top: 1px; }
+.readouts dd { margin: 0; font-family: var(--f-body); font-weight: 500; font-size: 15px; letter-spacing: .02em; color: var(--ink); min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.actions:empty { display: none; }
+.act {
+  position: relative; font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+  color: #000; background: var(--tan); border: 0; border-radius: 26px;
+  padding: 20px 24px 8px 28px; cursor: pointer; min-height: 52px; min-width: 116px; text-align: right;
+}
+.act::after { content: attr(data-num); position: absolute; left: 20px; top: 6px; font-family: var(--f-display); font-size: 11px; font-weight: 500; opacity: .75; }
+.act:first-child { background: var(--signal); }
+.act:nth-child(3n) { background: var(--ice); }
+.act:nth-child(4n+2) { background: var(--butter); }
+.act.on { background: var(--ink); }
+.act.on::before { content: ""; position: absolute; right: 20px; top: 8px; width: 10px; height: 8px; border-radius: 3px; background: #000; }
+.act:active { filter: brightness(1.2); }
+.act:disabled { opacity: .35; cursor: default; }
+.note { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-dim); max-width: 60ch; }
+
+.seatbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); z-index: 5; }
+.primary {
+  font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase;
+  color: #000; background: var(--signal); border: 0; padding: 14px 26px; cursor: pointer; border-radius: 26px;
+}
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 66px); z-index: 7;
+  width: max-content; max-width: calc(100% - 32px); font-family: var(--f-mono); font-size: 12px; line-height: 1.5; color: var(--ink); text-align: center;
+  background: var(--glass); border: 1px solid rgba(var(--signal-rgb), .5); padding: 8px 12px; pointer-events: none;
+}
+.toast b { color: var(--signal); font-weight: 500; }
+.vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+.flash { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 40%, rgba(238,242,245,.8), rgba(143,195,224,0) 70%); opacity: 0; }
+.flash.go { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0 } 15% { opacity: 1 } 100% { opacity: 0 } }
+
+.intro {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(16px, env(safe-area-inset-left, 0px));
+  background: radial-gradient(ellipse at 50% 55%, rgba(8,7,6,.35), rgba(8,7,6,.9) 75%);
+}
+.intro-card { width: 100%; max-width: 380px; }
+.reg { margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .18em; color: var(--ice); }
+.intro h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 9vw, 46px); line-height: 1; letter-spacing: .12em; text-wrap: balance; }
+.intro .deck { margin: 8px 0 0; font-family: var(--f-display); font-weight: 500; font-size: 16px; letter-spacing: .18em; text-transform: uppercase; color: var(--signal); }
+.intro .first { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); max-width: 38ch; } .intro .first b { color: var(--signal); }
+.load { margin: 16px 0 12px; } .load[hidden] { display: none; } .load-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.load-bar span { display: block; height: 100%; width: 0; background: var(--signal); transition: width .25s; } .load p { margin: 6px 0 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--ink-dim); text-transform: uppercase; }
+.primary:disabled { opacity: .4; cursor: default; }
+.intro .lore { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-dim); max-width: 36ch; }
+.controls { list-style: none; margin: 18px 0 24px; padding: 14px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 10px; }
+.controls li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.4; }
+.controls b { font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); }
+.nogl { position: fixed; inset: 0; z-index: 11; display: grid; place-items: center; padding: 24px; text-align: center; background: var(--void); font-size: 15px; line-height: 1.5; }
+/* Yellow alert: the one accent pulses brighter. Red alert: it turns red and the ice blue dims. */
+html.alert-yellow .chip { animation: amber-pulse 1.6s ease-in-out infinite; }
+@keyframes amber-pulse { 50% { background: #FFC48C; } }
+html.alert-red { --ice: #5D7F92; }
+@media (prefers-reduced-motion: reduce) { .flash.go { animation: none; } .reticle { transition: none; } html.alert-yellow .chip { animation: none; } }
+</style>
+</head>
+<body>
+
+
+<canvas id="view" aria-label="3D view of the USS Santa Fe main bridge"></canvas>
+
+<div class="hud-top">
+  <div>
+    <div class="wordmark">USS SANTA FE</div>
+    <div class="locator">Main Bridge · Deck 1<span class="reg-inline"> · EV-0408</span></div>
+  </div>
+  <div class="hud-right">
+    <button type="button" class="chip" id="alert-btn" aria-label="Ship's alert: tap to change"><span class="chip-long" id="alert-chip">Condition Green</span><span class="chip-short" id="alert-chip-s">Green</span></button>
+    <button class="icon-btn" id="sound-btn" aria-label="Sound" aria-pressed="true" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="snd-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="snd-off" d="M17 9l5 6M22 9l-5 6" hidden/></svg>
+    </button>
+    <button class="icon-btn" id="help-btn" aria-label="Show controls">?</button>
+  </div>
+</div>
+
+<div class="reticle" id="reticle"></div>
+<div class="hint" id="hint" hidden></div>
+<div class="stick ghost" id="stick" hidden><div class="knob" id="knob"></div></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast" hidden></div>
+<div class="seatbar" id="seatbar" hidden><button class="primary" id="stand-btn">Stand up</button></div>
+
+<section class="panel" id="panel" hidden aria-live="polite">
+  <div class="panel-head">
+    <div><p class="eyebrow" id="p-role"></p><h2 id="p-title"></h2></div>
+    <button class="close" id="p-close" aria-label="Close station">×</button>
+  </div>
+  <div class="panel-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <dl class="readouts" id="p-read"></dl>
+  <p class="note" id="p-note" hidden></p>
+  <div class="actions" id="p-actions"></div>
+</section>
+
+<div class="intro" id="intro">
+  <div class="intro-card">
+    <p class="reg">BASTION-CLASS HEAVY ESCORT · EV-0408</p>
+    <h1>USS Santa Fe</h1>
+    <p class="deck">Main Bridge</p>
+    <p class="lore">Built in the war years for deep-space interdiction, heavy strike, and heavy escort. Small for what she carries.</p>
+    <p class="first">Every deck is walkable. Start on the bridge, then tap <b>Go</b> (top left) to jump to the mess hall, engineering, the shuttlebay and more, or open the map (<b>M</b>) for any room.</p>
+    <ul class="controls" id="controls"></ul>
+    <div class="load" id="load" aria-live="polite"><div class="load-bar"><span id="load-fill"></span></div><p id="load-text">Loading…</p></div>
+    <button class="primary" id="board-btn" disabled>Step aboard</button>
+  </div>
+</div>
+
+<div class="nogl" id="nogl" hidden>The bridge needs WebGL to render. Try opening this page in Safari, Chrome or Firefox with hardware acceleration turned on.</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+  "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+  "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.0/dist/N8AO.js",
+  "troika-three-text": "https://cdn.jsdelivr.net/npm/troika-three-text@0.54.0/dist/troika-three-text.esm.js",
+  "troika-three-utils": "https://cdn.jsdelivr.net/npm/troika-three-utils@0.54.0/dist/troika-three-utils.esm.js",
+  "troika-worker-utils": "https://cdn.jsdelivr.net/npm/troika-worker-utils@0.54.0/dist/troika-worker-utils.esm.js",
+  "webgl-sdf-generator": "https://cdn.jsdelivr.net/npm/webgl-sdf-generator@1.1.1/dist/webgl-sdf-generator.mjs",
+  "bidi-js": "https://cdn.jsdelivr.net/npm/bidi-js@1.1.0/dist/bidi.mjs"
+} }
+</script>
+<script type="module">
+// Loads three.js, then the ship's code files in order. The code files are plain scripts that share one scope.
+const FILES = ['core', 'decks', 'shipgeo', 'roster', 'crewsim', 'exterior', 'sim', 'surfaces', 'materials', 'bridge', 'space', 'rooms', 'kit', 'deck2', 'deck3', 'fit3', 'eng', 'cic', 'tport', 'bay', 'deckshell', 'corrkit', 'roomkit', 'fitout', 'voids', 'mess', 'lounge', 'bowmess', 'galley', 'arbor', 'engdisp', 'engfit', 'crew', 'lighting', 'bake', 'batch', 'collision', 'screens', 'sound', 'feel', 'shut', 'react', 'ui', 'lift', 'nav', 'controls', 'orbit', 'crewlive', 'render', 'perf', 'decknav', 'hudx'];
+const fail = () => { window.DEFIANCE_FAILED = true; document.getElementById('nogl').hidden = false; document.getElementById('intro').hidden = true; };
+try {
+  const [T, { EffectComposer }, { RenderPass }, { ShaderPass }, { UnrealBloomPass }, { GammaCorrectionShader }] = await Promise.all([
+    import('three'),
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/ShaderPass.js'),
+    import('three/addons/postprocessing/UnrealBloomPass.js'),
+    import('three/addons/shaders/GammaCorrectionShader.js'),
+  ]);
+  window.THREE = Object.assign({}, T, { EffectComposer, RenderPass, ShaderPass, UnrealBloomPass, GammaCorrectionShader });
+} catch (e) { fail(); throw e; }
+// Optional extras (MIT licence): sharper post effects with soft contact shadows, and crisp 3D text. If either fails
+// to load, the ship falls back to three.js's own bloom and to canvas-drawn labels.
+await Promise.all([
+  Promise.all([import('postprocessing'), import('n8ao')]).then(([PP, AO]) => { window.THREE.PP = PP; window.THREE.N8AOPostPass = AO.N8AOPostPass; }),
+  import('troika-three-text').then((TT) => { window.THREE.TroikaText = TT.Text; }),
+].map((p) => p.catch((e) => console.warn('Optional library unavailable', e))));
+// the loading bar on the welcome card (Dec 4): the code files fill most of it, then the first build and its light
+const LD = (f, t) => { const e = document.getElementById('load-fill'); if (e) e.style.width = (f * 100).toFixed(0) + '%'; if (t) document.getElementById('load-text').textContent = t; };
+LD(0.05, 'Loading the ship’s systems…');
+for (let i = 0; i < FILES.length; i++) { const f = FILES[i];
+  await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'js/' + f + '.js'; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }).catch(() => fail());
+  if (window.DEFIANCE_FAILED) break;
+  LD(0.05 + 0.75 * (i + 1) / FILES.length, `Loading the ship’s systems · ${i + 1} of ${FILES.length}`);
+}
+if (!window.DEFIANCE_FAILED) { LD(0.85, 'Lighting the bridge…'); const t0 = performance.now();
+  // ready when the light is on and the last helpers are up (or after 25 s whatever happens, so the button never stays dead)
+  while (!(window.DEFIANCE_BAKED && window.DEFIANCE_HUDX) && performance.now() - t0 < 25000) { await new Promise((r) => setTimeout(r, 150)); LD(Math.min(0.98, 0.85 + (performance.now() - t0) / 40000)); }
+  LD(1, 'Ready'); const b = document.getElementById('board-btn'); b.disabled = false; setTimeout(() => { document.getElementById('load').hidden = true; }, 400); }
+</script>
+
+</body>
+</html>
