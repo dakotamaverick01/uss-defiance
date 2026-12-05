@@ -55,9 +55,9 @@ Then open http://localhost:8000. Opening `index.html` straight from disk won't w
 - **Sound:** generated in the browser with the Web Audio API. There are no sound files.
 - **Checks:** `node --test tests/*.test.js` runs the unit tests. The `tools/check_*.py` scripts run headless browser checks for each deck and system.
 
-## Original work
+## Independent project
 
-The USS *Santa Fe* is an original ship: its design, layout, interface language, insignia and names. It is a fan-made work in the spirit of 24th-century starship design, not a copy of any studio's sets or graphics.
+This is an independent hobby project. It is not affiliated with, endorsed by, or sponsored by any film or television studio or rights holder.
 
 ## Status
 
