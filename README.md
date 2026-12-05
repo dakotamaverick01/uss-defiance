@@ -65,4 +65,4 @@ Active development. Decks 1 to 9 are walkable. Still ahead: more interior polish
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved.
+Released under [The Unlicense](https://unlicense.org): public domain, no attribution required. Use it for anything.
